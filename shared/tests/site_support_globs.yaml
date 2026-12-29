@@ -47,3 +47,8 @@ cases:
   - pattern: /agentless-scanning/**
     matches: [/agentless-scanning, /agentless-scanning/setup]
     does_not_match: [/agentless_scanning, /agentless_scanning/setup]
+
+  # A wildcard in the product slug must not consume a path segment.
+  - pattern: /api/*-events/**
+    matches: [/api/audit-events, /api/log-events/v1/list]
+    does_not_match: [/api/audit/events, /api/team/audit-events, /api/audit-events-v2]
